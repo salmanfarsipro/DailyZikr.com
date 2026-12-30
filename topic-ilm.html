@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2B9E75">
+
+    <title>ইলম বা জ্ঞান অর্জন - বিষয়ভিত্তিক আয়াত ও হাদিস | Daily Zikr</title>
+    <link rel="icon" href="icon-192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Anek Bangla','Hind Siliguri', sans-serif; background: #e9ecef; display: flex; justify-content: center; animation: fadeIn 0.5s ease; }
+        a, button, div, span { outline: none; }
+        .page { width: 794px; min-height: 1123px; background: #fff; position: relative; overflow: hidden; box-shadow: 0 0 25px rgba(0, 0, 0, 0.1); }
+        @media(max-width:800px) { .page { width: 100%; min-height: 100vh; box-shadow: none; } }
+        .topbar { position: fixed; top: 0; width: 794px; height: 60px; background: #2B9E75; color: #fff; display: flex; align-items: center; padding: 0 15px; z-index: 9999; }
+        @media(max-width:800px) { .topbar { width: 100%; } }
+        .back-btn { font-size: 20px; cursor: pointer; margin-right: 10px; transition: 0.3s; }
+@media (hover:hover){.back-btn:hover{ transform: translateX(-6px); }}
+        .content { padding-top: 70px; }
+        .topic-header { text-align: center; padding: 20px 10px; background: #f7f1e8; border-bottom: 2px solid rgba(43, 158, 117, 0.1); }
+        .topic-title { font-size: 22px; font-weight: bold; color: #2B9E75; }
+        .ayah { background: #fff; margin: 12px 15px; padding: 15px 18px; border-radius: 12px; transition: 0.4s; cursor: pointer; border: 1px solid rgba(43, 158, 117, 0.1); }
+@media (hover:hover){.ayah:hover{ transform: translateY(-5px) scale(1.01); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); background: rgba(43, 158, 117, 0.02); }}
+        .badge { display: inline-block; background: rgba(43, 158, 117, 0.1); color: #2B9E75; padding: 3px 10px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+        .arabic { font-family: 'Noto Naskh Arabic', serif; direction: rtl; text-align: right; font-size: 24px; margin-bottom: 8px; color: #000; line-height: 1.6; }
+        .pronounce { text-align: left; color: #2d7c6f; font-size: 15px; margin-bottom: 5px; font-weight: 600; }
+        .meaning { text-align: left; color: #444; font-size: 15px; line-height: 1.5; }
+        .reference { text-align: right; color: #888; font-size: 13px; margin-top: 10px; font-style: italic; border-top: 1px dashed #eee; padding-top: 8px; }
+        .ayah { opacity: 0; transform: translateY(40px); }
+        .ayah.show { opacity: 1; transform: translateY(0); transition: 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .ayah.hadith-text .badge { color: #ffa800; background: rgba(255, 168, 0, 0.12); }
+        .ayah.hadith-text .pronounce { color: #ffa800; }
+        .explanation { margin: 20px 15px; padding: 18px 20px; background: linear-gradient(rgba(43, 158, 117, 0.08), rgba(43, 158, 117, 0.08)); border: 1px solid rgba(43, 158, 117, 0.15); border-radius: 12px; color: #444; line-height: 1.7; }
+        .explanation h3 { color: #2B9E75; margin-bottom: 12px; font-size: 19px; border-bottom: 2px dashed rgba(43, 158, 117, 0.2); padding-bottom: 8px; display: inline-block; }
+    </style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;700&text=0123456789%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap">
+<link rel="stylesheet" href="dz.css">
+</head>
+
+<body>
+
+    <div class="page">
+        <div class="topbar">
+            <div class="back-btn" onclick="goBack()" style="display: flex; align-items: center; justify-content: center;">
+                <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;"><path d="M15 18l-6-6 6-6"></path></svg>
+            </div>
+            <div>বিষয়ভিত্তিক আয়াত ও হাদিস</div>
+        </div>
+
+        <div class="content">
+            <div class="topic-header">
+                <div class="topic-title">ইলম বা জ্ঞান অর্জন</div>
+                <div style="font-size: 14px; color: #555; margin-top: 5px;">কুরআন ও হাদিসের আলোকে</div>
+            </div>
+
+            <div class="ayah">
+                <div class="badge">আল-কুরআন</div>
+                <div class="arabic">وَقُل رَّبِّ زِدْنِى عِلْمًا</div>
+                <div class="pronounce">ওয়া কুর রব্বি যিদনী ‘ইলমা।</div>
+                <div class="meaning">আর বলুন, 'হে আমার রব! আমার জ্ঞান বৃদ্ধি করে দিন।'</div>
+                <div class="reference">— সূরা ত্বহা, আয়াত ১১৪</div>
+            </div>
+
+            <!-- HADITH WITH COLOR -->
+            <div class="ayah hadith-text">
+                <div class="badge">হাদিস</div>
+                <div class="arabic">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</div>
+                <div class="pronounce">তলাবুল ‘ইলমি ফরীদাতুন ‘আলা কুল্লি মুসলিম।</div>
+                <div class="meaning">দ্বীনি জ্ঞান অর্জন করা প্রত্যেক মুসলিমের উপর ফরজ।</div>
+                <div class="reference">— সুনান ইবনে মাজাহ, হাদিস ২২৪</div>
+            </div>
+
+            <div class="explanation">
+                <h3>ব্যাখ্যা ও শিক্ষা</h3>
+                <p>
+                    <strong>১.</strong> ইসলামে জ্ঞান অর্জনকে সবচেয়ে বেশি গুরুত্ব দেওয়া হয়েছে। কুরআনের সর্বপ্রথম নাজিল হওয়া আয়াতটিই ছিল 'পড়ো'।<br><br>
+                    <strong>২.</strong> নিজের ধর্ম, ইবাদত এবং হালাল-হারাম সম্পর্কে ন্যূনতম জ্ঞান অর্জন করা প্রত্যেক মুসলিম নারী-পুরুষের জন্য ফরজ।<br><br>
+                    <strong>৩.</strong> যে ব্যক্তি জ্ঞান অর্জনের পথে বের হয়, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন এবং ফেরেশতারা তার জন্য দোয়া করতে থাকে।
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function goBack() { location.href = "index.html#topic"; }
+        const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("show"); } }); });
+        document.querySelectorAll('.ayah').forEach(el => { observer.observe(el); });
+    </script>
+<script src="dz.js" defer></script>
+</body>
+</html>

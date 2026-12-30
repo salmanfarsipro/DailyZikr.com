@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2B9E75">
+    <title>ভিডিও লাইব্রেরি | Daily Zikr</title>
+    <link rel="icon" href="icon-192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Anek Bangla','Hind Siliguri', sans-serif; background: #eef2f5; display: flex; justify-content: center; }
+        a, button { outline: none; border: none; cursor: pointer; }
+
+        
+        .page { width: 100%; min-height: 100vh; background: #fff; box-shadow: none; position: relative; overflow: hidden; animation: fadeIn 0.5s ease; }
+
+        
+        .topbar { position: fixed; top: 0; left: 0; width: 100%; height: 60px; background: #2B9E75; color: #fff; display: flex; align-items: center; padding: 0 20px; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .back-btn { font-size: 20px; cursor: pointer; margin-right: 15px; transition: 0.3s; display: flex; align-items: center; }
+@media (hover:hover){.back-btn:hover{ transform: translateX(-4px); }}
+
+        
+        .content { padding: 80px 20px 40px; }
+        .header-text { text-align: center; margin-bottom: 30px; background: #f7f1e8; padding: 20px; border-radius: 12px; }
+        .header-text h2 { color: #2B9E75; font-weight: 700; font-size: 22px; }
+        .header-text p { color: #666; font-size: 14.5px; margin-top: 5px; }
+
+        
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        @media(max-width: 600px) { .video-grid { grid-template-columns: 1fr; } }
+
+        
+        .video-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid rgba(43, 158, 117, 0.15); box-shadow: 0 4px 15px rgba(0,0,0,0.04); transition: 0.3s; }
+@media (hover:hover){.video-card:hover{ transform: translateY(-5px); box-shadow: 0 8px 25px rgba(43, 158, 117, 0.15); border-color: #2B9E75; }}
+
+        .thumbnail { width: 100%; height: 190px; background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .thumbnail::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.25); transition: 0.3s; }
+@media (hover:hover){.video-card:hover .thumbnail::after{ background: rgba(0,0,0,0.1); }}
+
+        
+        .play-btn {
+            width: 55px;
+            height: 55px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .play-btn svg {
+            width: 25px;
+            height: 25px;
+            fill: #2B9E75;
+            margin-left: 3px;
+            display: block;
+        }
+@media (hover:hover){.video-card:hover .play-btn{
+            transform: scale(1.1);
+            background: #ffffff;
+        }}
+
+        .video-title { padding: 14px 15px; font-weight: 600; color: #333; font-size: 15px; text-align: center; }
+
+        
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; z-index: 9999; opacity: 0; transition: 0.3s ease; }
+        .modal.show { display: flex; opacity: 1; }
+        .modal-content { width: 100%; max-width: 850px; padding: 15px; position: relative; }
+        .close-modal { position: absolute; top: -35px; right: 20px; color: #fff; font-size: 35px; cursor: pointer; transition: 0.2s; }
+@media (hover:hover){.close-modal:hover{ color: #2B9E75; }}
+        .iframe-container { position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .iframe-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;700&text=0123456789%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap">
+<link rel="stylesheet" href="dz.css">
+<style>.topbar~.content{padding-top:20px!important}</style>
+</head>
+<body>
+
+    <div class="page">
+        <div class="topbar">
+            <div class="back-btn" onclick="history.length>1?history.back():(location.href='index.html#video')">
+                <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;"><path d="M15 18l-6-6 6-6"></path></svg>
+            </div>
+            <div style="font-size: 19px; font-weight: 600;">ভিডিও লাইব্রেরি</div>
+        </div>
+
+        <div class="content">
+            <div class="header-text">
+                <h2>ইসলামিক ভিডিও কালেকশন</h2>
+                <p>এখানে ক্লিক করে সরাসরি ভিডিওগুলো দেখতে পারবেন</p>
+            </div>
+
+            <div class="video-grid" id="videoGrid">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeVideo()">×</div>
+            <div class="iframe-container">
+                <iframe id="videoFrame" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // ⚙️ সেটিং: এখানে শুধু ইউটিউব ভিডিওর লিংকগুলো বসাবেন
+        // যতো খুশি ততো লিংক দিতে পারবেন, বাকি সব সিস্টেম একাই করে নেবে!
+        // ==========================================
+
+        const YOUTUBE_LINKS = [
+            "https://youtu.be/FdyCkhXJtJw?si=PGUN6uDekz556rtt", // আপনার চ্যানেলের লিংক
+            "https://youtu.be/dbFPYBWfutc?si=1rYm6eQZzdERAvpi",
+            "https://youtu.be/f3vMfbZk6Tw?si=fF0xEilmSORW1R2h",               // যেকোনো ইউটিউব ভিডিওর লিংক
+
+            // নতুন লিংক যোগ করতে চাইলে উপরের মতো কমা (,) দিয়ে বসিয়ে দিন
+        ];
+
+        // ------------------------------------------
+        // নিচের কোডগুলো এডিট করার দরকার নেই
+        // ------------------------------------------
+
+        // লিংক থেকে ভিডিওর মূল ID বের করার ফাংশন
+        function getYouTubeId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        const grid = document.getElementById("videoGrid");
+        const modal = document.getElementById("videoModal");
+        const frame = document.getElementById("videoFrame");
+
+        // অটোমেটিক থাম্বনেইল ও কার্ড তৈরি করার লজিক
+        YOUTUBE_LINKS.forEach((link, index) => {
+            const vid = getYouTubeId(link);
+            if (vid) {
+                const card = document.createElement("div");
+                card.className = "video-card";
+
+                // hqdefault.jpg দিয়ে ইউটিউব থেকে হাই কোয়ালিটি থাম্বনেইল আনা হচ্ছে
+                card.innerHTML = `
+                    <div class="thumbnail" style="background-image: url('https://img.youtube.com/vi/${vid}/hqdefault.jpg')" onclick="openVideo('${vid}')">
+                        <div class="play-btn">
+                            <svg viewBox="0 0 24 24" style="display: block;">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="video-title">ভিডিও প্লে করুন - ${index + 1}</div>
+                `;
+                grid.appendChild(card);
+            }
+        });
+
+        // ভিডিও ওপেন করা (Autoplay সহ)
+        function openVideo(id) {
+            frame.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+            modal.classList.add("show");
+        }
+
+        // ভিডিও ক্লোজ করা
+        function closeVideo() {
+            frame.src = ""; // এতে ভিডিওটি ব্যাকগ্রাউন্ডে চলা বন্ধ হয়ে যাবে
+            modal.classList.remove("show");
+        }
+
+        // পপআপের বাইরে ক্লিক করলে ভিডিও বন্ধ হবে
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeVideo();
+            }
+        });
+
+        // Security Features
+        document.addEventListener("contextmenu", e => e.preventDefault());
+        document.addEventListener("selectstart", e => e.preventDefault());
+        document.addEventListener("keydown", e => {
+            if (e.key === "F12" || (e.ctrlKey && ['c', 'a', 'u', 's'].includes(e.key.toLowerCase()))) {
+                e.preventDefault();
+            }
+        });
+    </script>
+<script src="dz.js" defer></script>
+</body>
+</html>

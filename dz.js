@@ -1,0 +1,34 @@
+(()=>{if('serviceWorker'in navigator){if(location.protocol==='https:')navigator.serviceWorker.register('sw.js');else navigator.serviceWorker.getRegistration().then(x=>x&&x.unregister())}
+addEventListener('pageshow',()=>document.activeElement?.blur?.());
+const st=document.querySelector('.slider-track');if(st)st.addEventListener('scroll',()=>{st.scrollLeft=0});
+const tr=document.querySelector('.slider-track'),sl=document.querySelector('.slider');
+if(tr&&sl){let x,y,dx,mode,i,t0;const n=sl.children.length,end=e=>{if(mode!==1)return;mode=0;sl.style.transition='';const t=Math.max(0,Math.min(Math.abs(dx)>Math.min(70,innerWidth*.18)||(e.timeStamp-t0<260&&Math.abs(dx)>28)?i+(dx<0?1:-1):i,n-1));goToSlide(t,t!==i)};
+tr.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;t0=e.timeStamp;dx=0;mode=0;i=+document.querySelector('nav li.active')?.dataset.index||0},{passive:true});
+tr.addEventListener('touchmove',e=>{const mx=e.touches[0].clientX-x,my=e.touches[0].clientY-y;if(!mode&&(Math.abs(mx)>8||Math.abs(my)>8))mode=Math.abs(mx)>Math.abs(my)*1.2?1:2;if(mode!==1)return;dx=(i==0&&mx>0)||(i==n-1&&mx<0)?mx/4:mx;sl.style.transition='none';sl.style.transform=`translateX(calc(-${i*100}vw + ${dx}px))`},{passive:true});
+tr.addEventListener('touchend',end);tr.addEventListener('touchcancel',end)}
+const M={};for(const[,c,l]of'অaআaইiঈiউuঊuএeঐoiওoঔouাaিiীiুuূuৃriেeৈoiোoৌouকkখkগgঘgঙngচchছsজjঝjঞnটtঠtডdঢdণnতtথtদdধdনnপpফfবbভbমmযjরrলlশsষsসsহhৎtংngঃh'.matchAll(/([\u0980-\u09FF])([a-z]+)/g))M[c]=l;
+const key=s=>s.toLowerCase().normalize('NFC').replace(/[\u200C\u200D'’‘`]/g,'').replace(/য\u09BC/g,'y').replace(/[ডঢ]\u09BC/g,'r').replace(/\u09CDব/g,'').replace(/[০-৯]/g,d=>d.charCodeAt(0)-2534).replace(/[\u0980-\u09FF]/g,c=>M[c]||'').replace(/q/g,'k').replace(/kh/g,'k').replace(/gh/g,'g').replace(/sh/g,'s').replace(/th/g,'t').replace(/dh/g,'d').replace(/ph/g,'f').replace(/z/g,'j').replace(/oy(?=a)/g,'w').replace(/\biy(?=a)/g,'y').replace(/\biu/g,'yu').replace(/ee/g,'i').replace(/oo/g,'u').replace(/([a-z])\1+/g,'$1').replace(/h\b/g,'').split(/[^a-z0-9]+/).filter(w=>w&&!/^(sura|surat|suratul|al|an|ar|as|at|ad|aj|ul|html)$/.test(w));
+const sk=w=>(w[0]+w.slice(1).replace(/[aeiouywh]/g,'')).replace(/^e/,'i').replace(/^o/,'u').replace(/([a-z])\1+/g,'$1');
+const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)};
+const ALIAS={9:'barat',17:'bani israil',21:'ambiya',40:'mumin',41:'ha mim sijda',45:'jasiya',47:'kital',51:'jariyat',74:'mudasir',76:'dahr',81:'takbir',94:'inshirah',102:'takasur',108:'kausar',111:'masad lahab'};
+const SYN={'খাবার':'food eat','ঘুম':'sleep','মসজিদ':'mosque','ঘর':'home house','সকাল':'morning evening','সফর':'travel','নামাজ':'prayer','অসুস':'sick'};
+const score=(q,text)=>{const w=key(q);if(!w.length)return 1;const num=text.match(/^\s*0*(\d+)[.\-]/)?.[1];let x=ALIAS[num]||'';for(const k in SYN)if(text.includes(k))x+=' '+SYN[k];const T=key(text+' '+x),J=T.filter(t=>!/^\d/.test(t)).join('');T.push(J);let total=0;for(const a of w){if(/^\d+$/.test(a)&&num&&+a===+num){total+=100;continue}let best=0;const s=sk(a);for(const t of T){const v=t===a?10:a.length>1&&t.startsWith(a)?8:a.length>2&&t.includes(a)?6:s.length>1&&sk(t)===s?5:s.length>2&&(sk(t).startsWith(s)||near(sk(t),s))?2:0;if(v>best)best=v}if(!best&&a.length>2&&J.includes(a))best=4;if(!best)return 0;total+=best}return total};
+window.dzScore=score;
+document.querySelectorAll('input.search,input[type=search],input[id*=earch]').forEach(o=>{let n=o,l=document.getElementById(o.id.replace(/Search(Input)?$/i,'List'));while(!l&&n&&n!==document.body){if(n.nextElementSibling?.children.length)l=n.nextElementSibling;n=n.parentElement}if(!l)return;
+const i=o.cloneNode(true);o.replaceWith(i);let all=[];const none=document.createElement('p');none.textContent='কিছু পাওয়া যায়নি';none.style.textAlign='center';none.hidden=true;l.before(none);
+i.addEventListener('input',()=>{if(!all[0]?.isConnected){const a=[...l.children];all=a.length<8&&a.some(c=>c.children.length>5)?a.flatMap(c=>[...c.children]):a}const v=i.value.trim();const r=all.map(c=>{const a=c.matches('a')?c:c.querySelector('a');return[v?score(v,c.textContent.trim()+' '+(a?.getAttribute('href')||'').split('?')[0]):1,c]});if(v)r.sort((a,b)=>b[0]-a[0]);const min=v&&r[0]?.[0]>=5?3:1;for(const[s,c]of r){c.style.display=s>=min?'':'none';c.classList.add('visible','dz-in');c.parentNode.append(c)}none.hidden=r.some(x=>x[0]);l.scrollTop=0})});
+
+if(typeof window.goBack==='function'){const g=window.goBack;window.goBack=()=>{const r=document.referrer.split(/[?#]/)[0];if(history.length>1&&(r.endsWith('/index.html')||r===new URL('./',location).href))history.back();else g()}}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>b.textContent='✅ কপি হয়েছে'));
+const A=document.getElementById('dzAds');if(A)fetch('ads.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>[]).then(L=>{for(let i=0;i<Math.max(3,L.length);i++){const a=L[i],e=document.createElement(a?'a':'div');e.className='dz-slot';if(a){if(/^https?:/i.test(a.link))e.href=a.link;const g=new Image;g.src=a.img;g.alt='বিজ্ঞাপন';e.append(g)}else e.textContent='বিজ্ঞাপনের জায়গা';const t=document.createElement('small');t.textContent='Ad';e.append(t);A.append(e)}});
+const F=document.getElementById('frame'),V=document.getElementById('viewer');
+if(F&&V&&window.openPDF){const box=document.createElement('div');box.className='dz-pdf';box.hidden=true;F.after(box);let seq=0;if(history.state?.dzv)history.replaceState(null,'');
+const nav=u=>{try{F.contentWindow.location.replace(new URL(u,location.href).href)}catch{F.src=u}};
+const shut=()=>{seq++;box.hidden=true;V.classList.remove('active');document.body.style.overflow='';nav('about:blank')};
+window.closeViewer=()=>history.state?.dzv?history.back():shut();
+addEventListener('popstate',()=>{if(V.classList.contains('active'))shut()});
+window.openPDF=async(title,link)=>{const me=++seq,h=document.getElementById('viewerTitle'),ld=document.getElementById('loader');if(!history.state?.dzv)history.pushState({dzv:1},'');V.classList.add('active');document.body.style.overflow='hidden';if(ld)ld.style.display='none';if(h)h.textContent=title;F.style.display='none';box.hidden=false;box.innerHTML='<div class="dz-spin"></div>';
+const r=/^https?:/.test(link)?{ok:true}:await fetch(link,{method:'HEAD',cache:'no-store'}).catch(()=>null);if(me!==seq)return;
+if(!r||!r.ok){box.innerHTML=`<div class="dz-empty"><h3>${r?'এই কনটেন্ট এখনো যোগ করা হয়নি':'পাতাটি লোড হয়নি'}</h3><p>${r?'খুব শীঘ্রই যোগ করা হবে, ইনশাআল্লাহ।':'সংযোগ দেখে আবার চেষ্টা করুন।'}</p></div>`;return}
+box.hidden=true;F.style.display='block';F.style.opacity=1;nav(link)}}
+})();

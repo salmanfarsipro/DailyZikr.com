@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2B9E75">
+
+    <title>জান্নাত - বিষয়ভিত্তিক আয়াত ও হাদিস | Daily Zikr</title>
+    <link rel="icon" href="icon-192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
+
+    <style>
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Anek Bangla','Hind Siliguri', sans-serif; background: #e9ecef; display: flex; justify-content: center; animation: fadeIn 0.5s ease; }
+        a, button, div, span { outline: none; }
+        .page { width: 794px; min-height: 1123px; background: #fff; position: relative; overflow: hidden; box-shadow: 0 0 25px rgba(0, 0, 0, 0.1); }
+        @media(max-width:800px) { .page { width: 100%; min-height: 100vh; box-shadow: none; } }
+        .topbar { position: fixed; top: 0; width: 794px; height: 60px; background: #2B9E75; color: #fff; display: flex; align-items: center; padding: 0 15px; z-index: 9999; }
+        @media(max-width:800px) { .topbar { width: 100%; } }
+        .back-btn { font-size: 20px; cursor: pointer; margin-right: 10px; transition: 0.3s; }
+@media (hover:hover){.back-btn:hover{ transform: translateX(-6px); }}
+        .content { padding-top: 70px; }
+        .topic-header { text-align: center; padding: 20px 10px; background: #f7f1e8; border-bottom: 2px solid rgba(43, 158, 117, 0.1); }
+        .topic-title { font-size: 22px; font-weight: bold; color: #2B9E75; }
+        .ayah { background: #fff; margin: 12px 15px; padding: 15px 18px; border-radius: 12px; transition: 0.4s; cursor: pointer; border: 1px solid rgba(43, 158, 117, 0.1); }
+@media (hover:hover){.ayah:hover{ transform: translateY(-5px) scale(1.01); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); background: rgba(43, 158, 117, 0.02); }}
+        .badge { display: inline-block; background: rgba(43, 158, 117, 0.1); color: #2B9E75; padding: 3px 10px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+        .arabic { font-family: 'Noto Naskh Arabic', serif; direction: rtl; text-align: right; font-size: 24px; margin-bottom: 8px; color: #000; line-height: 1.6; }
+        .pronounce { text-align: left; color: #2d7c6f; font-size: 15px; margin-bottom: 5px; font-weight: 600; }
+        .meaning { text-align: left; color: #444; font-size: 15px; line-height: 1.5; }
+        .reference { text-align: right; color: #888; font-size: 13px; margin-top: 10px; font-style: italic; border-top: 1px dashed #eee; padding-top: 8px; }
+        .ayah { opacity: 0; transform: translateY(40px); }
+        .ayah.show { opacity: 1; transform: translateY(0); transition: 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .ayah.hadith-text .badge { color: #ffa800; background: rgba(255, 168, 0, 0.12); }
+        .ayah.hadith-text .pronounce { color: #ffa800; }
+        .explanation { margin: 20px 15px; padding: 18px 20px; background: linear-gradient(rgba(43, 158, 117, 0.08), rgba(43, 158, 117, 0.08)); border: 1px solid rgba(43, 158, 117, 0.15); border-radius: 12px; color: #444; line-height: 1.7; }
+        .explanation h3 { color: #2B9E75; margin-bottom: 12px; font-size: 19px; border-bottom: 2px dashed rgba(43, 158, 117, 0.2); padding-bottom: 8px; display: inline-block; }
+    </style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;700&text=0123456789%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap">
+<link rel="stylesheet" href="dz.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div class="back-btn" onclick="goBack()" style="display: flex; align-items: center; justify-content: center;">
+                <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;"><path d="M15 18l-6-6 6-6"></path></svg>
+            </div>
+            <div>বিষয়ভিত্তিক আয়াত ও হাদিস</div>
+        </div>
+
+        <div class="content">
+            <div class="topic-header">
+                <div class="topic-title">জান্নাত (Paradise)</div>
+                <div style="font-size: 14px; color: #555; margin-top: 5px;">কুরআন ও হাদিসের আলোকে</div>
+            </div>
+
+            <div class="ayah">
+                <div class="badge">আল-কুরআন</div>
+                <div class="arabic">وَسَارِعُوٓا۟ إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ وَجَنَّةٍ عَرْضُهَا ٱلسَّمَـٰوَٰتُ وَٱلْأَرْضُ أُعِدَّتْ لِلْمُتَّقِينَ</div>
+                <div class="pronounce">ওয়া সারি‘উ ইলা মাগফিরাতিম মির রব্বিকুম ওয়া জান্নাতিন আরদুহাস সামাওয়াতু ওয়াল আরদু উ‘ইদ্দাত লিলমুত্তাকীন।</div>
+                <div class="meaning">আর তোমরা দ্রুত ধাবিত হও তোমাদের রবের পক্ষ থেকে ক্ষমা এবং সেই জান্নাতের দিকে, যার প্রশস্ততা আসমান ও যমীনের সমান, যা প্রস্তুত রাখা হয়েছে মুত্তাকীদের জন্য।</div>
+                <div class="reference">— সূরা আলে-ইমরান, আয়াত ১৩৩</div>
+            </div>
+
+            <!-- HADITH WITH COLOR -->
+            <div class="ayah hadith-text">
+                <div class="badge">হাদিস</div>
+                <div class="arabic">أَعْدَدْتُ لِعِبَادِيَ الصَّالِحِينَ مَا لَا عَيْنٌ رَأَتْ، وَلَا أُذُنٌ سَمِعَتْ، وَلَا خَطَرَ عَلَى قَلْبِ بَشَرٍ</div>
+                <div class="pronounce">আ‘দাততু লি‘ইবাদিয়াস সালিহীনা মা লা ‘আইনুন রাআত, ওয়ালা উযুনুন সামি‘আত, ওয়ালা খাতারা ‘আলা কালবি বাশার।</div>
+                <div class="meaning">আমি আমার নেককার বান্দাদের জন্য এমন জিনিস প্রস্তুত করে রেখেছি, যা কোনো চোখ দেখেনি, কোনো কান শোনেনি এবং কোনো মানুষের কল্পনাতেও আসেনি।</div>
+                <div class="reference">— সহীহ বুখারী, হাদিস ৩২৪৪</div>
+            </div>
+
+            <div class="explanation">
+                <h3>ব্যাখ্যা ও শিক্ষা</h3>
+                <p>
+                    <strong>১.</strong> জান্নাত হলো মুমিনদের চিরস্থায়ী সুখের ঠিকানা। এর নেয়ামত এতই বিশাল যে, দুনিয়ার কোনো মানুষের পক্ষে তা কল্পনা করাও সম্ভব নয়।<br><br>
+                    <strong>২.</strong> জান্নাত শুধুমাত্র তাদের জন্যই প্রস্তুত করা হয়েছে, যারা আল্লাহকে ভয় করে (মুত্তাকী) এবং সৎকর্ম সম্পাদন করে।<br><br>
+                    <strong>৩.</strong> মুমিনের উচিত দুনিয়ার ক্ষণস্থায়ী মোহে না পড়ে আল্লাহর ক্ষমা ও জান্নাত লাভের প্রতিযোগিতায় দ্রুত অগ্রসর হওয়া।
+                </p>
+            </div>
+        </div>
+    </div>
+    <script>
+        function goBack() { location.href = "index.html#topic"; }
+        const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("show"); } }); });
+        document.querySelectorAll('.ayah').forEach(el => { observer.observe(el); });
+    </script>
+<script src="dz.js" defer></script>
+</body>
+</html>
